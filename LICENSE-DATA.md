@@ -15,7 +15,7 @@ legally prevent others from exercising the rights granted by the license.
 Suggested attribution:
 
 > Sirojiddinov, Azizbek Bakhtiyor Ugli (2026). *TSİAV: Türkiye Defence
-> Cooperation Agreements Dataset, 2010–2026*. Version 1.0.1.
+> Cooperation Agreements Dataset, 2010–2026*. Version 1.1.0.
 > https://github.com/azurebek/tsiav. Licensed under CC BY 4.0.
 
 The full license terms are available in the [CC BY 4.0 legal

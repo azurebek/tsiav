@@ -21,6 +21,7 @@ ALLOWED_TYPES = {
     "other_military",
 }
 NON_MILITARY_ACTORS = {"coast_guard", "gendarmerie", "police"}
+ALLOWED_EXTENDED_TYPES = ALLOWED_TYPES | {"other_security"}
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -87,6 +88,10 @@ def main() -> None:
     )
     parser.add_argument("--output", type=Path, default=Path("VALIDATION_REPORT.md"))
     parser.add_argument("--snapshot", default="2026-11-13")
+    parser.add_argument(
+        "--audit-candidate", action="store_true",
+        help="Label the supplied publication review and field audit as the historical v1.0.1 baseline.",
+    )
     args = parser.parse_args()
 
     core = read_csv(args.core)
@@ -131,7 +136,8 @@ def main() -> None:
 
     for row in extended:
         row_id = row["id"]
-        if row["type"] not in ALLOWED_TYPES:
+        allowed_types = ALLOWED_TYPES if row["core_sample"] == "true" else ALLOWED_EXTENDED_TYPES
+        if row["type"] not in allowed_types:
             errors.append(f"{row_id}: invalid type {row['type']!r}")
         if not re.fullmatch(r".+ \([A-Z0-9]{3}\)", row["partner"]):
             errors.append(f"{row_id}: malformed partner {row['partner']!r}")
@@ -202,9 +208,10 @@ def main() -> None:
         "",
         f"Snapshot: `{args.snapshot}`",
         "",
-        "## Release summary",
+        "## Audited dataset summary" if args.audit_candidate else "## Release summary",
         "",
     ]
+    review_label = "v1.0.1 " if args.audit_candidate else ""
     lines.extend(
         markdown_table(
             ["Measure", "Result"],
@@ -213,17 +220,17 @@ def main() -> None:
                 ["Extended agreement rows", len(extended)],
                 ["Extended-only rows", len(extended_only)],
                 ["Core partner entities", len(partner_counts)],
-                ["Candidate publication URLs reviewed", len(review)],
-                ["Included publication records", review_counts["included"]],
-                ["Excluded publication records", review_counts["excluded"]],
-                ["Unresolved publication records", len(unresolved_review)],
+                [f"{review_label}Candidate publication URLs reviewed", len(review)],
+                [f"{review_label}Included publication records", review_counts["included"]],
+                [f"{review_label}Excluded publication records", review_counts["excluded"]],
+                [f"{review_label}Unresolved publication records", len(unresolved_review)],
                 ["Core official-source references", len(source_refs)],
                 ["Unique core official-source URLs", len(set(source_refs))],
                 ["Core rows with signed date", len(core) - len(missing_signed)],
                 ["Core rows with approval date", sum(bool(row["date_approved"]) for row in core)],
                 ["Core rows with date in force", len(populated_in_force)],
                 ["Core framework-title rows", sum(row["is_framework"] == "true" for row in core)],
-                ["New-corpus field-audit sample", len(field_audit)],
+                [f"{review_label}New-corpus field-audit sample", len(field_audit)],
             ],
         )
     )
@@ -238,10 +245,11 @@ def main() -> None:
         "All approval dates are present and chronologically valid",
         "`is_framework` exactly matches `çerçeve` in the official title",
         "Non-military security-force records do not enter the core sample",
-        "No unresolved split or user-review status remains",
+        "No unresolved split or user-review status remains in the scope exceptions"
+        if args.audit_candidate else "No unresolved split or user-review status remains",
         "No stale provisional note remains in either release",
-        "All publication-level review rows have a final disposition",
-        "The documented field-audit sample has no unresolved result",
+        f"All {review_label}publication-level review rows have a final disposition",
+        f"The documented {review_label}field-audit sample has no unresolved result",
     ]
     lines.extend(f"- PASS — {check}" for check in checks)
 
@@ -252,25 +260,45 @@ def main() -> None:
                 f"- `{row['id']}` ({row['partner']}): `date_signed` is blank; "
                 "the official approval and publication fields are complete."
             )
-    else:
+    elif not args.audit_candidate:
         lines.append("- None.")
-    lines.append(
-        "- `date_in_force` is not systematically extracted in this release and is "
-        f"blank in all {len(core)} core rows. The reserved column must not be treated "
-        "as evidence that an instrument never entered into force."
-    )
+    if args.audit_candidate or any(row["date_in_force"] for row in extended):
+        extended_dated = sum(bool(row["date_in_force"]) for row in extended)
+        lines.append(
+            f"- `date_in_force` is supported by evidence for {len(populated_in_force)} of {len(core)} core "
+            f"rows and {extended_dated} of {len(extended)} extended rows. A blank records an unverified "
+            "date. See the coverage audit for the sources and open cases."
+        )
+    else:
+        lines.append(
+            "- `date_in_force` is not systematically extracted in this release and is "
+            f"blank in all {len(core)} core rows. The reserved column must not be treated "
+            "as evidence that an instrument never entered into force."
+        )
 
-    lines.extend(["", "## New-corpus field audit", ""])
+    if args.audit_candidate:
+        lines.extend([
+            "",
+            "## Independent coverage review",
+            "",
+            "See the [review report](docs/independent_coverage_results_uz.md) and "
+            "[row-level decisions](data/audit/independent_coverage_responses.csv) "
+            "for the completed review of previously excluded publications.",
+        ])
+
+    lines.extend(["", f"## {review_label}New-corpus field audit", ""])
+    field_audit_rows = [
+        ["Stratified sample checked", len(field_audit)],
+        ["Passed without correction", audit_counts["pass"]],
+        ["Corrected during audit", audit_counts["corrected"]],
+        ["Unresolved audit rows", 0],
+    ]
+    if not args.audit_candidate:
+        field_audit_rows.insert(0, ["Non-pilot core population", len(core) - 22])
     lines.extend(
         markdown_table(
             ["Measure", "Result"],
-            [
-                ["Non-pilot core population", len(core) - 22],
-                ["Stratified sample checked", len(field_audit)],
-                ["Passed without correction", audit_counts["pass"]],
-                ["Corrected during audit", audit_counts["corrected"]],
-                ["Unresolved audit rows", 0],
-            ],
+            field_audit_rows,
         )
     )
     lines.extend(
@@ -286,10 +314,11 @@ def main() -> None:
         ]
     )
 
-    lines.extend(["", "## Publication funnel by Resmî Gazete year", ""])
+    lines.extend(["", f"## {review_label}Publication funnel by Resmî Gazete year", ""])
+    core_reference_label = "Audited core source refs" if args.audit_candidate else "Core source refs"
     lines.extend(
         markdown_table(
-            ["RG year", "Index files", "Candidates", "Included publications", "Excluded publications", "Core source refs"],
+            ["RG year", "Index files", "Candidates", "Included publications", "Excluded publications", core_reference_label],
             [
                 [
                     year,
@@ -303,8 +332,16 @@ def main() -> None:
             ],
         )
     )
-    lines.extend(
-        [
+    if args.audit_candidate:
+        lines.extend([
+            "",
+            "The index, candidate, inclusion and exclusion columns describe the historical v1.0.1 "
+            "review. The last column counts approval-publication references in the audited dataset. "
+            "The coverage audit records the additional search and the status of the independent review. "
+            f"The collection snapshot closes on {args.snapshot}.",
+        ])
+    else:
+        lines.extend([
             "",
             "The zero for 2025 is supported by a complete calendar-year index cache: "
             "384 ordinary and supplementary index files produced 25 candidates, and "
@@ -312,8 +349,7 @@ def main() -> None:
             "mandates rather than bilateral defence-cooperation instruments. The low "
             "2023–2024 and 2026 totals likewise follow the included-publication funnel; "
             "2026 is covered only through the fixed 2026-11-13 snapshot.",
-        ]
-    )
+        ])
 
     lines.extend(["", "## Core distribution by type", ""])
     lines.extend(
@@ -386,7 +422,7 @@ def main() -> None:
         ]
     )
 
-    args.output.write_text("\n".join(lines), encoding="utf-8")
+    args.output.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(
         f"Validation report passed: {len(core)} core rows, "
         f"{len(extended)} extended rows, {len(warnings)} warning(s) -> {args.output}"

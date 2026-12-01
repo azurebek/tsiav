@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Download and cache full text HTML for candidate records."""
+"""Download and cache official candidate documents."""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import hashlib
+import os
+import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -36,60 +40,87 @@ def main() -> None:
         default=Path("data/interim/download_failures.csv"),
     )
     parser.add_argument("--delay", type=float, default=2.3)
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--cache", type=Path, action="append", default=[],
+                        help="Reuse documents already in this directory. Repeat for multiple caches.")
     args = parser.parse_args()
+    if args.workers < 1 or args.delay < 0:
+        parser.error("--workers must be positive and --delay must be nonnegative.")
 
     args.output.mkdir(parents=True, exist_ok=True)
     with args.input.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
 
-    last_request = 0.0
-    downloaded = 0
-    cached = 0
-    failures: list[dict[str, str]] = []
-    for position, row in enumerate(rows, start=1):
+    destinations: dict[str, str] = {}
+    for row in rows:
         url = row["source_url"]
-        destination = args.output / local_name(url)
-        if destination.exists() and destination.stat().st_size > 0:
-            cached += 1
-            continue
+        name = local_name(url)
+        if destinations.setdefault(name, url) != url:
+            raise ValueError(f"Different URLs share the cache filename {name}.")
+    rows = list({row["source_url"]: row for row in rows}.values())
 
-        elapsed = time.monotonic() - last_request
-        if elapsed < args.delay:
-            time.sleep(args.delay - elapsed)
+    request_lock = Lock()
+    last_request = 0.0
 
+    def download(row: dict[str, str]) -> tuple[str, dict[str, str] | None]:
+        nonlocal last_request
+        url = row["source_url"]
+        name = local_name(url)
+        destination = args.output / name
+        for folder in [args.output, *args.cache]:
+            existing = folder / name
+            if existing.is_file() and existing.stat().st_size > 0:
+                return "cached", None
         error: Exception | None = None
         for attempt in range(1, 4):
+            temporary = None
             try:
                 request = Request(url, headers={"User-Agent": USER_AGENT})
-                last_request = time.monotonic()
+                with request_lock:
+                    delay = last_request + args.delay - time.monotonic()
+                    if delay > 0:
+                        time.sleep(delay)
+                    last_request = time.monotonic()
                 with urlopen(request, timeout=45) as response:
                     payload = response.read()
                 if not payload:
                     raise OSError("Server returned an empty document")
-                destination.write_bytes(payload)
-                downloaded += 1
-                error = None
-                break
+                if destination.suffix.lower() == ".pdf" and not payload.startswith(b"%PDF-"):
+                    raise OSError("Server returned a non-PDF response for a PDF URL")
+                with tempfile.NamedTemporaryFile(dir=args.output, delete=False) as handle:
+                    temporary = Path(handle.name)
+                    handle.write(payload)
+                os.replace(temporary, destination)
+                return "downloaded", None
             except (HTTPError, URLError, TimeoutError, OSError) as exc:
                 error = exc
+                if isinstance(exc, HTTPError) and exc.code in {404, 410}:
+                    break
                 if attempt < 3:
                     time.sleep(args.delay * (2**attempt))
-        if error is not None:
-            failures.append(
-                {
-                    "rg_date": row.get("rg_date", ""),
-                    "title_tr": row.get("title_tr", ""),
-                    "source_url": url,
-                    "local_file": str(destination),
-                    "error": repr(error),
-                }
-            )
-        if position % 20 == 0:
-            print(
-                f"Progress {position}/{len(rows)}: downloaded={downloaded}, "
-                f"cached={cached}, failures={len(failures)}",
-                flush=True,
-            )
+            finally:
+                if temporary is not None:
+                    temporary.unlink(missing_ok=True)
+        return "failed", {
+            "rg_date": row.get("rg_date", ""), "title_tr": row.get("title_tr", ""),
+            "source_url": url, "local_file": str(destination), "error": repr(error),
+        }
+
+    downloaded = 0
+    cached = 0
+    failures: list[dict[str, str]] = []
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for position, (status, failure) in enumerate(pool.map(download, rows), start=1):
+            downloaded += status == "downloaded"
+            cached += status == "cached"
+            if failure is not None:
+                failures.append(failure)
+            if position % 20 == 0:
+                print(
+                    f"Progress {position}/{len(rows)}: downloaded={downloaded}, "
+                    f"cached={cached}, failures={len(failures)}",
+                    flush=True,
+                )
 
     args.failures.parent.mkdir(parents=True, exist_ok=True)
     failure_fields = ["rg_date", "title_tr", "source_url", "local_file", "error"]

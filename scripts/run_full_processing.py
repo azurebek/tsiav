@@ -9,6 +9,8 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+LEGACY_CORE = "tmp/legacy_processing/tsiav_2010_2026.csv"
+LEGACY_EXTENDED = "tmp/legacy_processing/tsiav_2010_2026_extended.csv"
 STEPS = [
     ["scripts/05_prepare_review.py"],
     ["scripts/06_deduplicate.py"],
@@ -30,9 +32,10 @@ STEPS = [
     ["scripts/10_validate_pilot.py"],
     ["scripts/11_build_provisional_dataset.py"],
     ["scripts/12_finalize_publication_review.py"],
-    ["scripts/12_materialize_review_outputs.py"],
-    ["scripts/13_validate_full_draft.py"],
-    ["scripts/14_build_validation_report.py"],
+    ["scripts/12_materialize_review_outputs.py", "--core", LEGACY_CORE, "--extended", LEGACY_EXTENDED],
+    ["scripts/13_validate_full_draft.py", "--core", LEGACY_CORE, "--extended", LEGACY_EXTENDED],
+    ["scripts/14_build_validation_report.py", "--core", LEGACY_CORE, "--extended", LEGACY_EXTENDED,
+     "--output", "tmp/legacy_processing/VALIDATION_REPORT.md"],
 ]
 
 

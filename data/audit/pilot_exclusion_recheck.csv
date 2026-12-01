@@ -1,0 +1,33 @@
+sample_id,source_url,result,basis,evidence_locator,reason
+2017-screen_out-01,https://www.resmigazete.gov.tr/eskiler/2017/03/20170316-12.htm,confirmed_exclusion,official_law,Article 1,Trade authorities create a committee to assess a potential free-trade agreement.
+2017-screen_out-02,https://www.resmigazete.gov.tr/eskiler/2017/06/20170607M1-3.pdf,confirmed_exclusion,official_decision_and_annex,PDF pp.1–2,Investment promotion and protection.
+2017-screen_out-03,https://www.resmigazete.gov.tr/eskiler/2017/08/20170827-1.pdf,confirmed_exclusion,official_decision_and_annex,PDF pp.1–2,Customs assistance agreement.
+2017-screen_out-04,https://www.resmigazete.gov.tr/eskiler/2017/09/20170919-2.pdf,confirmed_exclusion,official_decision_and_annex,PDF pp.1–2,Education and higher-education cooperation.
+2017-screen_out-05,https://www.resmigazete.gov.tr/eskiler/2017/05/20170524-14.htm,confirmed_exclusion,official_law,Article 1,Joint committee between customs authorities.
+2017-screen_out-06,https://www.resmigazete.gov.tr/eskiler/2017/08/20170822M1-9.pdf,confirmed_exclusion,official_decision_and_annex,PDF pp.1–10,Joint economic commission protocol. Reviewed the Turkish sectoral provisions.
+2017-screen_out-07,https://www.resmigazete.gov.tr/eskiler/2017/06/20170606M1-15.pdf,confirmed_exclusion,official_decision_and_annex,PDF pp.1–2,Trade and economic cooperation.
+2017-screen_out-08,https://www.resmigazete.gov.tr/eskiler/2017/03/20170322-9.htm,confirmed_exclusion,official_law,Article 1,Amendment between the education ministries.
+2017-prior_decision-01,https://www.resmigazete.gov.tr/eskiler/2017/03/20170323-30.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,National list of goods subject to domestic controls.
+2017-prior_decision-02,https://www.resmigazete.gov.tr/eskiler/2017/08/20170818M1-29.pdf,confirmed_exclusion,official_domestic_act,"PDF pp.1–2, annex article 1",Domestic procurement amendment.
+2017-prior_decision-03,https://www.resmigazete.gov.tr/eskiler/2017/03/20170310-19.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,Temporary designation of an acting minister.
+2017-prior_decision-04,https://www.resmigazete.gov.tr/eskiler/2017/02/20170211-7.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,Temporary designation of an acting minister.
+2017-prior_decision-05,https://www.resmigazete.gov.tr/eskiler/2017/02/20170222-37.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,Temporary designation of an acting minister.
+2017-prior_decision-06,https://www.resmigazete.gov.tr/eskiler/2017/10/20171017-18.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,Temporary designation of an acting minister.
+2017-prior_decision-07,https://www.resmigazete.gov.tr/eskiler/2017/09/20170908-6.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,Temporary designation of an acting minister.
+2017-prior_decision-08,https://www.resmigazete.gov.tr/eskiler/2017/09/20170917-3.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,Temporary designation of an acting minister.
+2025-screen_out-01,https://www.resmigazete.gov.tr/eskiler/2025/09/20250909-1.pdf,confirmed_exclusion,official_agreement,PDF pp.1–2,World Bank grant for agrifood employment and rural development.
+2025-screen_out-02,https://www.resmigazete.gov.tr/eskiler/2025/02/20250227-6.htm,confirmed_exclusion,official_law,Title and article 1,Domestic omnibus law on research administration and related amendments.
+2025-screen_out-03,https://www.resmigazete.gov.tr/eskiler/2025/03/20250322-2.pdf,confirmed_exclusion,official_decision_and_annex,PDF pp.1–2,Joint road transport commission protocol.
+2025-screen_out-04,https://www.resmigazete.gov.tr/eskiler/2025/05/20250517-10.pdf,confirmed_exclusion,official_decision_and_annex,PDF pp.1–2,Energy cooperation memorandum.
+2025-screen_out-05,https://www.resmigazete.gov.tr/eskiler/2025/12/20251227-2.htm,confirmed_exclusion,official_law,Article 1,Multilateral agreement on marine biodiversity under the UN Convention on the Law of the Sea.
+2025-screen_out-06,https://www.resmigazete.gov.tr/eskiler/2025/05/20250508-1.pdf,confirmed_exclusion,official_agreement,PDF pp.1–2,Council of Europe Development Bank earthquake preparedness grant.
+2025-screen_out-07,https://www.resmigazete.gov.tr/eskiler/2025/10/20251016-2.htm,confirmed_exclusion,official_law,Article 1,Bilateral preferential trade agreement.
+2025-screen_out-08,https://www.resmigazete.gov.tr/eskiler/2025/05/20250517-8.pdf,confirmed_exclusion,official_decision_and_annex,PDF pp.1–2,Public health and medical sciences cooperation.
+2025-prior_decision-01,https://www.resmigazete.gov.tr/eskiler/2025/02/20250206-1.pdf,confirmed_exclusion,official_domestic_act,PDF pp.1–2,Turkish parliamentary deployment mandate.
+2025-prior_decision-02,https://www.resmigazete.gov.tr/eskiler/2025/05/20250530-6.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,Domestic designation of an industrial zone.
+2025-prior_decision-03,https://www.resmigazete.gov.tr/eskiler/2025/05/20250517-14.htm,confirmed_exclusion,official_domestic_act,Article 1,Domestic military canteen regulation.
+2025-prior_decision-04,https://www.resmigazete.gov.tr/eskiler/2025/11/20251104-5.htm,confirmed_exclusion,official_domestic_act,Article 1,Domestic military student discipline regulation.
+2025-prior_decision-05,https://www.resmigazete.gov.tr/eskiler/2025/10/20251023-2.pdf,confirmed_exclusion,official_domestic_act,PDF pp.1–2,Turkish parliamentary deployment mandate.
+2025-prior_decision-06,https://www.resmigazete.gov.tr/eskiler/2025/12/20251210-3.htm,confirmed_exclusion,official_domestic_act,Article 1,Domestic university centre regulation.
+2025-prior_decision-07,https://www.resmigazete.gov.tr/eskiler/2025/11/20251121-28.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,Domestic terms for infrastructure contributions in industrial zones.
+2025-prior_decision-08,https://www.resmigazete.gov.tr/eskiler/2025/07/20250710-4.pdf,confirmed_exclusion,official_domestic_act,PDF p.1,Domestic decision on the parliamentary committee's schedule.

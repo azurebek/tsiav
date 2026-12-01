@@ -1,0 +1,245 @@
+﻿layer,dimension,value,published,candidate,delta
+core,signature_year,2005,1,1,0
+core,signature_year,2006,1,1,0
+core,signature_year,2008,1,1,0
+core,signature_year,2009,4,6,2
+core,signature_year,2010,10,15,5
+core,signature_year,2011,17,20,3
+core,signature_year,2012,12,16,4
+core,signature_year,2013,8,12,4
+core,signature_year,2014,11,14,3
+core,signature_year,2015,16,20,4
+core,signature_year,2016,18,26,8
+core,signature_year,2017,8,11,3
+core,signature_year,2018,13,18,5
+core,signature_year,2019,1,2,1
+core,signature_year,2020,2,3,1
+core,signature_year,2021,6,8,2
+core,signature_year,2022,3,5,2
+core,signature_year,2023,0,1,1
+core,signature_year,2024,0,1,1
+core,signature_year,2025,0,1,1
+core,signature_year,2026,0,1,1
+core,signature_year,undated,1,0,-1
+core,approval_year,2010,5,5,0
+core,approval_year,2011,16,24,8
+core,approval_year,2012,7,9,2
+core,approval_year,2013,10,15,5
+core,approval_year,2014,5,8,3
+core,approval_year,2015,5,7,2
+core,approval_year,2016,17,21,4
+core,approval_year,2017,21,28,7
+core,approval_year,2018,19,27,8
+core,approval_year,2019,5,7,2
+core,approval_year,2020,4,5,1
+core,approval_year,2021,7,8,1
+core,approval_year,2022,7,9,2
+core,approval_year,2023,2,4,2
+core,approval_year,2024,2,3,1
+core,approval_year,2025,0,1,1
+core,approval_year,2026,1,2,1
+core,partner,Afghanistan (AFG),2,4,2
+core,partner,Albania (ALB),1,2,1
+core,partner,Algeria (DZA),2,2,0
+core,partner,Azerbaijan (AZE),6,12,6
+core,partner,Bahrain (BHR),2,2,0
+core,partner,Bangladesh (BGD),1,1,0
+core,partner,Benin (BEN),1,1,0
+core,partner,Brazil (BRA),1,1,0
+core,partner,Burundi (BDI),1,1,0
+core,partner,Cameroon (CMR),2,2,0
+core,partner,Chad (TCD),1,1,0
+core,partner,Chile (CHL),1,1,0
+core,partner,Cote d'Ivoire (CIV),2,2,0
+core,partner,Djibouti (DJI),2,2,0
+core,partner,Egypt (EGY),0,1,1
+core,partner,Ethiopia (ETH),4,4,0
+core,partner,Gabon (GAB),2,2,0
+core,partner,Gambia (GMB),3,3,0
+core,partner,Georgia (GEO),0,2,2
+core,partner,Germany (DEU),2,2,0
+core,partner,Ghana (GHA),1,1,0
+core,partner,Guinea (GIN),2,2,0
+core,partner,Indonesia (IDN),1,1,0
+core,partner,Iraq (IRQ),0,1,1
+core,partner,Italy (ITA),1,1,0
+core,partner,Jordan (JOR),3,4,1
+core,partner,Kazakhstan (KAZ),2,2,0
+core,partner,Kosovo (XKX),5,6,1
+core,partner,Kuwait (KWT),1,1,0
+core,partner,Kyrgyzstan (KGZ),1,1,0
+core,partner,Lebanon (LBN),2,3,1
+core,partner,Libya (LBY),3,3,0
+core,partner,Madagascar (MDG),2,2,0
+core,partner,Maldives (MDV),1,1,0
+core,partner,Mali (MLI),2,2,0
+core,partner,Mauritania (MRT),1,1,0
+core,partner,Moldova (MDA),0,1,1
+core,partner,Mongolia (MNG),2,2,0
+core,partner,Montenegro (MNE),3,3,0
+core,partner,Niger (NER),3,3,0
+core,partner,Nigeria (NGA),2,2,0
+core,partner,North Macedonia (MKD),1,1,0
+core,partner,Northern Cyprus (XNC),0,11,11
+core,partner,Oman (OMN),1,1,0
+core,partner,Pakistan (PAK),4,10,6
+core,partner,Poland (POL),2,2,0
+core,partner,Portugal (PRT),1,1,0
+core,partner,Qatar (QAT),7,9,2
+core,partner,Republic of the Congo (COG),1,1,0
+core,partner,Romania (ROU),2,2,0
+core,partner,Russia (RUS),0,1,1
+core,partner,Rwanda (RWA),3,3,0
+core,partner,Saudi Arabia (SAU),4,6,2
+core,partner,Senegal (SEN),2,3,1
+core,partner,Serbia (SRB),1,1,0
+core,partner,Slovakia (SVK),1,1,0
+core,partner,Somalia (SOM),4,4,0
+core,partner,South Korea (KOR),4,5,1
+core,partner,Spain (ESP),2,2,0
+core,partner,Sudan (SDN),2,2,0
+core,partner,Sweden (SWE),1,1,0
+core,partner,Syria (SYR),0,1,1
+core,partner,Tanzania (TZA),2,2,0
+core,partner,Tunisia (TUN),1,1,0
+core,partner,Uganda (UGA),1,1,0
+core,partner,Ukraine (UKR),0,1,1
+core,partner,United Arab Emirates (ARE),1,1,0
+core,partner,United Kingdom (GBR),4,5,1
+core,partner,United States (USA),4,10,6
+core,partner,Uzbekistan (UZB),3,3,0
+core,type,defence_industry,34,34,0
+core,type,framework,11,13,2
+core,type,military_financial,0,8,8
+core,type,other_military,30,59,29
+core,type,protocol_amendment,11,12,1
+core,type,training,47,57,10
+extended,signature_year,2005,1,2,1
+extended,signature_year,2006,1,2,1
+extended,signature_year,2008,1,2,1
+extended,signature_year,2009,4,10,6
+extended,signature_year,2010,11,19,8
+extended,signature_year,2011,17,25,8
+extended,signature_year,2012,12,27,15
+extended,signature_year,2013,8,22,14
+extended,signature_year,2014,11,26,15
+extended,signature_year,2015,16,29,13
+extended,signature_year,2016,18,29,11
+extended,signature_year,2017,8,14,6
+extended,signature_year,2018,13,24,11
+extended,signature_year,2019,1,7,6
+extended,signature_year,2020,2,4,2
+extended,signature_year,2021,6,12,6
+extended,signature_year,2022,3,7,4
+extended,signature_year,2023,0,1,1
+extended,signature_year,2024,0,1,1
+extended,signature_year,2025,0,1,1
+extended,signature_year,2026,0,1,1
+extended,signature_year,undated,1,0,-1
+extended,approval_year,2010,6,11,5
+extended,approval_year,2011,16,30,14
+extended,approval_year,2012,7,13,6
+extended,approval_year,2013,10,18,8
+extended,approval_year,2014,5,11,6
+extended,approval_year,2015,5,11,6
+extended,approval_year,2016,17,24,7
+extended,approval_year,2017,21,43,22
+extended,approval_year,2018,19,42,23
+extended,approval_year,2019,5,10,5
+extended,approval_year,2020,4,7,3
+extended,approval_year,2021,7,11,4
+extended,approval_year,2022,7,16,9
+extended,approval_year,2023,2,5,3
+extended,approval_year,2024,2,6,4
+extended,approval_year,2025,0,5,5
+extended,approval_year,2026,1,2,1
+extended,partner,Afghanistan (AFG),2,6,4
+extended,partner,Albania (ALB),1,3,2
+extended,partner,Algeria (DZA),2,3,1
+extended,partner,Azerbaijan (AZE),6,15,9
+extended,partner,Bahrain (BHR),2,2,0
+extended,partner,Bangladesh (BGD),1,1,0
+extended,partner,Benin (BEN),1,1,0
+extended,partner,Bosnia and Herzegovina (BIH),0,1,1
+extended,partner,Brazil (BRA),1,1,0
+extended,partner,Burundi (BDI),1,1,0
+extended,partner,Cameroon (CMR),2,2,0
+extended,partner,Chad (TCD),1,1,0
+extended,partner,Chile (CHL),1,1,0
+extended,partner,Cote d'Ivoire (CIV),2,3,1
+extended,partner,Democratic Republic of the Congo (COD),0,1,1
+extended,partner,Djibouti (DJI),2,5,3
+extended,partner,Ecuador (ECU),0,1,1
+extended,partner,Egypt (EGY),0,1,1
+extended,partner,Ethiopia (ETH),4,4,0
+extended,partner,France (FRA),0,1,1
+extended,partner,Gabon (GAB),2,3,1
+extended,partner,Gambia (GMB),3,5,2
+extended,partner,Georgia (GEO),0,3,3
+extended,partner,Germany (DEU),2,2,0
+extended,partner,Ghana (GHA),1,2,1
+extended,partner,Guinea (GIN),2,2,0
+extended,partner,Guinea-Bissau (GNB),0,1,1
+extended,partner,Hungary (HUN),0,1,1
+extended,partner,Indonesia (IDN),1,1,0
+extended,partner,Iran (IRN),0,1,1
+extended,partner,Iraq (IRQ),0,1,1
+extended,partner,Italy (ITA),1,2,1
+extended,partner,Jordan (JOR),3,4,1
+extended,partner,Kazakhstan (KAZ),2,4,2
+extended,partner,Kenya (KEN),0,1,1
+extended,partner,Kosovo (XKX),5,6,1
+extended,partner,Kuwait (KWT),1,1,0
+extended,partner,Kyrgyzstan (KGZ),1,3,2
+extended,partner,Lebanon (LBN),2,3,1
+extended,partner,Libya (LBY),3,4,1
+extended,partner,Madagascar (MDG),2,2,0
+extended,partner,Maldives (MDV),1,2,1
+extended,partner,Mali (MLI),2,2,0
+extended,partner,Mauritania (MRT),1,2,1
+extended,partner,Mexico (MEX),0,2,2
+extended,partner,Moldova (MDA),0,2,2
+extended,partner,Mongolia (MNG),2,5,3
+extended,partner,Montenegro (MNE),3,3,0
+extended,partner,Niger (NER),3,5,2
+extended,partner,Nigeria (NGA),2,2,0
+extended,partner,North Macedonia (MKD),1,1,0
+extended,partner,Northern Cyprus (XNC),1,15,14
+extended,partner,Oman (OMN),1,1,0
+extended,partner,Pakistan (PAK),4,12,8
+extended,partner,Palestine (PSE),0,2,2
+extended,partner,Poland (POL),2,2,0
+extended,partner,Portugal (PRT),1,1,0
+extended,partner,Qatar (QAT),7,13,6
+extended,partner,Republic of the Congo (COG),1,2,1
+extended,partner,Romania (ROU),2,2,0
+extended,partner,Russia (RUS),0,3,3
+extended,partner,Rwanda (RWA),3,4,1
+extended,partner,Saudi Arabia (SAU),4,6,2
+extended,partner,Senegal (SEN),2,3,1
+extended,partner,Serbia (SRB),1,4,3
+extended,partner,Slovakia (SVK),1,1,0
+extended,partner,Somalia (SOM),4,7,3
+extended,partner,South Korea (KOR),4,6,2
+extended,partner,Spain (ESP),2,3,1
+extended,partner,Sudan (SDN),2,2,0
+extended,partner,Sweden (SWE),1,2,1
+extended,partner,Syria (SYR),0,3,3
+extended,partner,Tanzania (TZA),2,3,1
+extended,partner,Tunisia (TUN),1,4,3
+extended,partner,Turkmenistan (TKM),0,1,1
+extended,partner,Uganda (UGA),1,2,1
+extended,partner,Ukraine (UKR),0,2,2
+extended,partner,United Arab Emirates (ARE),1,1,0
+extended,partner,United Kingdom (GBR),4,5,1
+extended,partner,United States (USA),4,10,6
+extended,partner,Uzbekistan (UZB),3,8,5
+extended,partner,Venezuela (VEN),0,1,1
+extended,partner,Zambia (ZMB),0,2,2
+extended,type,defence_industry,34,34,0
+extended,type,framework,11,14,3
+extended,type,military_financial,0,8,8
+extended,type,other_military,30,59,29
+extended,type,other_security,0,54,54
+extended,type,protocol_amendment,11,14,3
+extended,type,training,48,82,34

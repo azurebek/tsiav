@@ -18,6 +18,8 @@ Invoke-PythonStep scripts/06_deduplicate.py --start-year 2017 --end-year 2017 --
 Invoke-PythonStep scripts/10_validate_pilot.py
 Invoke-PythonStep scripts/11_build_provisional_dataset.py
 Invoke-PythonStep scripts/12_finalize_publication_review.py
-Invoke-PythonStep scripts/12_materialize_review_outputs.py
-Invoke-PythonStep scripts/13_validate_full_draft.py
-Invoke-PythonStep scripts/14_build_validation_report.py
+$legacyCore = "tmp/legacy_processing/tsiav_2010_2026.csv"
+$legacyExtended = "tmp/legacy_processing/tsiav_2010_2026_extended.csv"
+Invoke-PythonStep scripts/12_materialize_review_outputs.py --core $legacyCore --extended $legacyExtended
+Invoke-PythonStep scripts/13_validate_full_draft.py --core $legacyCore --extended $legacyExtended
+Invoke-PythonStep scripts/14_build_validation_report.py --core $legacyCore --extended $legacyExtended --output tmp/legacy_processing/VALIDATION_REPORT.md

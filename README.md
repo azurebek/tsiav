@@ -9,6 +9,36 @@ Column definitions and coding rules are documented in `CODEBOOK.md`. Release
 counts, coverage, distributions, and automated integrity checks are recorded in
 `VALIDATION_REPORT.md`.
 
+## v1.1.0 dataset
+
+The release package covers the 13 November 2026 Resmî Gazete snapshot.
+It contains **183 core agreements** and **265 agreements in total**, including
+82 extended-only agreements. Evidence supports entry-into-force dates for
+114 core agreements and 159 agreements in total.
+
+Three AI reviewers assessed a stratified sample of 120 previously excluded
+publications, with one reviewer per publication. They identified zero
+qualifying publications in the sample. The conservative 95% interval is
+0–7.08% for each scope decision across the frame of 2,710 excluded
+publications. The [review report](docs/independent_coverage_results_uz.md)
+describes the method and its scope. The
+[row-level responses](data/audit/independent_coverage_responses.csv)
+record each decision and its evidence.
+
+See the [changelog](CHANGELOG.md), the
+[agreement-level changes](changes/agreement_changes.csv), and the
+[coverage audit](docs/dataset_coverage_progress_uz.md). The
+[open effective dates](changes/open_entry_dates.csv) and
+[parliamentary comparison](changes/tbmm_candidate_reconciliation.csv)
+document remaining source gaps.
+
+To reproduce the release tables and validate them against the committed CSVs,
+run `python scripts/run_validation.py` from a Git checkout with the v1.0.1
+history. To build the tables separately, run
+`python scripts/build_audit_release_candidate.py --output-dir tmp/coverage/release_candidate`.
+A downloaded ZIP contains the tables and checksums. Rebuilding uses Git history
+from the repository.
+
 ## Run
 
 Use Python 3.11 or newer. Install the one PDF dependency first:
@@ -84,7 +114,7 @@ The full-run intermediate outputs are:
   instruments kept outside the core draft.
 - `data/interim/exclusion_log.csv`: publication-level exclusions and reasons.
 
-After the cached collection exists, rebuild every review artifact with:
+After the cached collection exists, rebuild the historical review artifacts with:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/run_full_processing.ps1
@@ -97,6 +127,10 @@ python scripts/run_full_collection.py --start-year 2010 --end-year 2026 --throug
 python scripts/run_full_processing.py
 python scripts/run_validation.py
 ```
+
+The full processing runner writes its historical tables and validation report
+under `tmp/legacy_processing/`. The audit build uses those historical inputs
+from the v1.0.1 Git commit and the accompanying audit tables.
 
 Fresh OCR uses Windows OCR when available and otherwise falls back to Tesseract
 with Turkish and English language data. Poppler's `pdftoppm` is required for
@@ -122,9 +156,8 @@ coded in the extended layer but excluded from the core sample. The
 an otherwise in-scope military agreement from the core sample.
 
 The full-corpus field audit and index-coverage evidence are stored under
-`data/audit/`. `date_in_force` is reserved but not systematically extracted in
-the v1.0.x releases and is blank in every row; see the codebook and validation
-report before using that column.
+`data/audit/`. A blank `date_in_force` records an unverified exact date. See
+the codebook and validation report for the evidence requirements.
 
 ## Citation
 

@@ -20,6 +20,7 @@ ALLOWED_TYPES = {
     "other_military",
 }
 ALLOWED_ACTOR_TYPES = {"military", "coast_guard", "gendarmerie", "police"}
+ALLOWED_EXTENDED_TYPES = ALLOWED_TYPES | {"other_security"}
 ALLOWED_PARTNER_RECOGNITION = {"un_member", "limited"}
 ALLOWED_INSTRUMENT_LEVELS = {"intergovernmental", "inter-agency"}
 
@@ -42,6 +43,41 @@ def parse_iso(value: str, label: str, row_id: str, errors: list[str]) -> date | 
     except ValueError:
         errors.append(f"{row_id}: invalid {label}={value!r}")
         return None
+
+
+def validate_publication_data(row: dict[str, str], errors: list[str], warnings: list[str]) -> None:
+    row_id = row["id"]
+    sources = split_values(row["source_url"])
+    rg_dates = split_values(row["rg_date"])
+    rg_issues = split_values(row["rg_issue"])
+    if not sources or any(not url.startswith("https://www.resmigazete.gov.tr/") for url in sources):
+        errors.append(f"{row_id}: missing or non-official source URL")
+    if not (len(sources) == len(rg_dates) == len(rg_issues)):
+        errors.append(
+            f"{row_id}: source/date/issue counts differ "
+            f"({len(sources)}/{len(rg_dates)}/{len(rg_issues)})"
+        )
+
+    signed = parse_iso(row["date_signed"], "date_signed", row_id, errors)
+    approved = parse_iso(row["date_approved"], "date_approved", row_id, errors)
+    effective = parse_iso(row["date_in_force"], "date_in_force", row_id, errors)
+    publication_dates = [parse_iso(value, "rg_date", row_id, errors) for value in rg_dates]
+    publication_dates = [value for value in publication_dates if value]
+    if approved is None:
+        errors.append(f"{row_id}: approval date is missing")
+    if signed is None:
+        warnings.append(f"{row_id}: signed date is missing")
+    if signed and approved and signed > approved:
+        errors.append(f"{row_id}: signed date is after approval date")
+    if approved and publication_dates and approved > max(publication_dates):
+        errors.append(f"{row_id}: approval date is after publication date")
+    if effective and (not signed or effective < signed):
+        errors.append(f"{row_id}: entry into force requires a signing date on or before it")
+
+    law, decision = bool(row["law_no"]), bool(row["decision_no"])
+    channel_matches = {"law": (True, False), "decision": (False, True), "both": (True, True)}
+    if channel_matches.get(row["channel"]) != (law, decision):
+        errors.append(f"{row_id}: approval channel and document numbers disagree")
 
 
 def main() -> None:
@@ -124,36 +160,7 @@ def main() -> None:
         if re.match(r"^[–—-]", row["title_tr"]):
             errors.append(f"{row_id}: title starts with an index dash")
 
-        sources = split_values(row["source_url"])
-        rg_dates = split_values(row["rg_date"])
-        rg_issues = split_values(row["rg_issue"])
-        if not sources or any(not url.startswith("https://www.resmigazete.gov.tr/") for url in sources):
-            errors.append(f"{row_id}: missing or non-official source URL")
-        if not (len(sources) == len(rg_dates) == len(rg_issues)):
-            errors.append(
-                f"{row_id}: source/date/issue counts differ "
-                f"({len(sources)}/{len(rg_dates)}/{len(rg_issues)})"
-            )
-
-        signed = parse_iso(row["date_signed"], "date_signed", row_id, errors)
-        approved = parse_iso(row["date_approved"], "date_approved", row_id, errors)
-        publication_dates = [parse_iso(value, "rg_date", row_id, errors) for value in rg_dates]
-        publication_dates = [value for value in publication_dates if value]
-        if approved is None:
-            errors.append(f"{row_id}: approval date is missing")
-        if signed is None:
-            warnings.append(f"{row_id}: signed date is missing")
-        if signed and approved and signed > approved:
-            errors.append(f"{row_id}: signed date is after approval date")
-        if approved and publication_dates and approved > max(publication_dates):
-            errors.append(f"{row_id}: approval date is after publication date")
-
-        if row["channel"] == "both" and not (row["law_no"] and row["decision_no"]):
-            errors.append(f"{row_id}: channel=both without both document numbers")
-        if row["channel"] == "law" and not row["law_no"]:
-            errors.append(f"{row_id}: law channel without law number")
-        if row["channel"] == "decision" and not row["decision_no"]:
-            errors.append(f"{row_id}: decision channel without decision number")
+        validate_publication_data(row, errors, warnings)
 
     pilot_ids = {row["id"] for row in pilot}
     draft_pilot_ids = {row["id"] for row in draft if row["id"] in pilot_ids}
@@ -181,7 +188,13 @@ def main() -> None:
         errors.append("duplicate IDs exist in a final dataset")
     if core and extended and list(core[0]) != list(extended[0]):
         errors.append("core and extended datasets have different schemas")
+    extended_by_id = {row["id"]: row for row in extended}
+    for row in core:
+        if extended_by_id.get(row["id"]) != row:
+            errors.append(f"{row['id']}: core row differs from its extended counterpart")
     for row in extended_only:
+        if extended_by_id.get(row["id"]) != row:
+            errors.append(f"{row['id']}: extended-only row differs from its scope audit counterpart")
         if row["core_sample"] != "false":
             errors.append(f"{row['id']}: extended-only row is marked core")
         if row["actor_type"] not in {"coast_guard", "gendarmerie", "police"}:
@@ -190,18 +203,21 @@ def main() -> None:
             errors.append(f"{row['id']}: invalid extended-only partner recognition")
         if row["instrument_level"] not in ALLOWED_INSTRUMENT_LEVELS:
             errors.append(f"{row['id']}: invalid extended-only instrument level")
-        if row["type"] not in ALLOWED_TYPES:
+        if row["type"] not in ALLOWED_EXTENDED_TYPES:
             errors.append(f"{row['id']}: invalid extended-only type")
         if not re.fullmatch(r".+ \([A-Z0-9]{3}\)", row["partner"]):
             errors.append(f"{row['id']}: malformed extended-only partner")
-        if not row["source_url"].startswith("https://www.resmigazete.gov.tr/"):
-            errors.append(f"{row['id']}: extended-only row lacks an official source")
-        parse_iso(row["date_signed"], "date_signed", row["id"], errors)
-        if parse_iso(row["date_approved"], "date_approved", row["id"], errors) is None:
-            errors.append(f"{row['id']}: extended-only approval date is missing")
+        validate_publication_data(row, errors, warnings)
+    partner_labels: dict[str, str] = {}
     for row in extended:
         if row["actor_type"] in {"coast_guard", "gendarmerie", "police"} and row["core_sample"] != "false":
             errors.append(f"{row['id']}: non-military security-force row entered the core sample")
+        partner = row["partner"]
+        if match := re.fullmatch(r".+ \(([A-Z0-9]{3})\)", partner):
+            code = match.group(1)
+            previous = partner_labels.setdefault(code, partner)
+            if partner != previous:
+                errors.append(f"{row['id']}: partner code {code} has conflicting labels {previous!r} and {partner!r}")
 
     unresolved_review = [
         row for row in review if row["review_status"] not in {"included", "excluded"}
